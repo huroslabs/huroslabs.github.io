@@ -14,6 +14,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <link rel="stylesheet" href="assets/css/style.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
 </head>
 
 <body>
@@ -89,10 +93,9 @@
     <section id="projects">
         <h2>Our Projects</h2>
 
-        <div class="project-slider">
-            <div class="project-track">
-
-                <div class="project-card">
+        <div class="swiper-container">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
                     <img src="assets/img/f.jpeg" alt="">
                     <div class="content">
                         <h3>SmartHome</h3>
@@ -100,7 +103,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="swiper-slide">
                     <img src="https://images.unsplash.com/photo-1518770660439-4636190af475" alt="">
                     <div class="content">
                         <h3>PCB Design</h3>
@@ -108,7 +111,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="swiper-slide">
                     <img src="assets/img/4.jpeg" alt="">
                     <div class="content">
                         <h3>Custom Robot</h3>
@@ -116,7 +119,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="swiper-slide">
                     <img src="assets/img/e.jpeg" alt="">
                     <div class="content">
                         <h3>Drowsiness Detection</h3>
@@ -124,7 +127,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="swiper-slide">
                     <img src="assets/img/i.png" alt="">
                     <div class="content">
                         <h3>Solar Panels</h3>
@@ -132,15 +135,15 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="swiper-slide">
                     <img src="assets/img/b.png" alt="">
                     <div class="content">
                         <h3>Design 3D</h3>
                         <p>3D design with special request.</p>
                     </div>
                 </div>
-                
-                <div class="project-card">
+
+                <div class="swiper-slide">
                     <img src="assets/img/temp.jpeg" alt="">
                     <div class="content">
                         <h3>Temperature Monitoring</h3>
@@ -149,6 +152,8 @@
                 </div>
 
             </div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
         </div>
     </section>
 
@@ -173,7 +178,7 @@
 
     </section>
 
-     <!-- Media -->
+    <!-- Media -->
     <section>
         <h2>Media Partner</h2>
 
@@ -214,14 +219,42 @@
     </script>
 
     <script>
-        const track = document.querySelector(".project-track");
-        const cards = Array.from(track.children);
+        new Swiper('.swiper-container', {
+            loop: true,
+            speed: 800,
+            spaceBetween: 20,
+            grabCursor: true,
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
 
-        cards.forEach(card => {
-            const clone = card.cloneNode(true);
-            track.appendChild(clone);
+            slidesPerView: 4, // default (desktop)
+
+            breakpoints: {
+                0: {
+                    slidesPerView: 1,
+                },
+                640: {
+                    slidesPerView: 2,
+                },
+                1024: {
+                    slidesPerView: 4,
+                }
+            },
+            touchRatio: 1.2,
+            touchReleaseOnEdges: true,
+            
+            effect: 'slide',
         });
+
+
     </script>
+
 
 </body>
 

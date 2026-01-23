@@ -251,7 +251,13 @@ section h2 {
     gap: 30px;
 }
 
-.project-card {
+.swiper-container {
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+    cursor: grab;
+}
+.swiper-slide {
     width: 300px;
     background: #fff;
     border-radius: 20px;
@@ -259,15 +265,38 @@ section h2 {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
-.project-card img {
+.swiper-slide img {
     width: 100%;
     height: 370px;
     object-fit: cover;
 }
 
-.project-card .content {
+.swiper-slide .content {
     padding: 25px;
 }
+
+.swiper-button-prev,
+.swiper-button-next {
+    width: 64px!important;
+    height: 60px!important;
+    background: rgba(0,0,0,0.6);
+    border-radius: 50%;
+    color: #fff!important;
+    transition: 0.3s ease;
+    padding: .8em;
+}
+
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
+    background: #000;
+    transform: scale(1.1);
+}
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+    font-size: 18px;
+}
+
 
 /* ===== TECH STACK ===== */
 .tech {
@@ -385,28 +414,7 @@ footer {
     color: #aaa;
 }
 
-/* ===== PROJECT SLIDER ===== */
-.project-slider {
-    overflow: hidden;
-    width: 100%;
-    position: relative;
-}
 
-.project-track {
-    display: flex;
-    gap: 30px;
-    width: max-content;
-    animation: scrollProject 40s linear infinite;
-}
-
-.project-card {
-    min-width: 300px;
-}
-
-/* Pause on hover */
-.project-slider:hover .project-track {
-    animation-play-state: paused;
-}
 
 /* Infinite scroll animation */
 @keyframes scrollProject {
